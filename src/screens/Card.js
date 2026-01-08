@@ -2,7 +2,7 @@ import React from 'react'
 
 export default function Card() {
     return (
-        <div className='container'>
+        <div className='container my-4'>
             <div class="card" style={{ "width": "18rem" }}>
                 <img src="https://t4.ftcdn.net/jpg/02/75/39/23/360_F_275392381_9upAWW5Rdsa4UE0CV6gRu2CwUETjzbKy.jpg" class="card-img-top" alt="..." />
                 <div class="card-body">
@@ -20,8 +20,8 @@ export default function Card() {
                             <option value="half">Half</option>
                             <option value="full">Full</option>
                         </select>
-                        <div className='d-inline h-100 fs-5'>
-                            Total Price:
+                        <div className='d-inline h-100'>
+                            <strong>Total Price:</strong>
                         </div>
                     </div>
 

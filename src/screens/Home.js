@@ -9,7 +9,11 @@ export default function Home() {
     return (
         <>
             <Carousel />
-            <Card />
+            <div className='container'>
+                <Card />
+                <Card />
+                <Card />
+            </div>
             <Footer />
         </>
     )
