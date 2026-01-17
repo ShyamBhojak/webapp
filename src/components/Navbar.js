@@ -16,7 +16,7 @@ export default function Navbar() {
                 <Link className="nav-link active" aria-current="page" to="/">Home</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link active" aria-current="page" to="/signup">Signup</Link>
+                <Link className="nav-link active" aria-current="page" to="/createuser">Signup</Link>
               </li>
               <li className="nav-item">
                 <Link className="nav-link active" aria-current="page" to="/login">Login</Link>
