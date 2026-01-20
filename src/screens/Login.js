@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-export default function Signup() {
+import { Link, useNavigate } from 'react-router-dom'
+export default function Login() {
+  let navigate = useNavigate()
   const [credentials, setCredentials] = useState({email: "", password: "" })
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,7 +21,8 @@ export default function Signup() {
       alert("Enter Valid Credentials")
     } else {
         alert("Loggedin Successfully!")
-        window.location.href='/'
+        // window.location.href='/'
+        navigate('/')
     }
   }
   const onChange = (event) => {

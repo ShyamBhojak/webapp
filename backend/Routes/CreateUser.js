@@ -19,4 +19,21 @@ router.post("/createuser", async(req,res) => {
     }
 })
 
+router.post("/loginuser", async(req,res) => {
+    let email = req.body.email
+    try{
+        let userData = await user.findOne({email})
+        if(!userData){
+            return res.status(400).json({errors: "Try logging with correct email"})
+        }
+        if(req.body.password !== userData.password){
+            return res.status(400).json({errors: "Try logging with correct password"})
+        }
+        return res.json({success:true})
+    }catch(error){
+        console.log("Error: ",error)
+        res.json({success:false})
+    }
+})
+
 module.exports = router;
