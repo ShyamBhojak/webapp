@@ -20,6 +20,8 @@ export default function Login() {
     if (!json.success) {
       alert("Enter Valid Credentials")
     } else {
+        localStorage.setItem("authToken",json.authToken)
+        console.log(localStorage.getItem("authToken"))
         alert("Loggedin Successfully!")
         // window.location.href='/'
         navigate('/')
