@@ -4,9 +4,14 @@ const mongodb = async() => {
     try {
         await mongoose.connect(mongoURI);
         console.log("Connected to MongoDB successfully");
-        const fetched_data = mongoose.connection.db.collection("fooddata");
+        const fetched_data = mongoose.connection.collection("fooddata");
         const data = await fetched_data.find({}).toArray();
-        // console.log("Food data:", data);
+        global.fooddata = data;
+
+        const foodCategory = mongoose.connection.collection("foodcategory")
+        const categoryData = await foodCategory.find({}).toArray();
+        global.foodcategory = categoryData;
+        console.log(global.foodcategory);
     } catch (err) {
         console.error("Error connecting to MongoDB:", err);
     }
