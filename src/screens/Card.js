@@ -1,33 +1,35 @@
 import React from 'react'
 
-export default function Card() {
+export default function Card(props) {
+    let options = props.options;
+    let price = Object.keys(options || {});
+
     return (
         <div className='container my-4'>
-            <div class="card" style={{ "width": "18rem" }}>
-                <img src="https://t4.ftcdn.net/jpg/02/75/39/23/360_F_275392381_9upAWW5Rdsa4UE0CV6gRu2CwUETjzbKy.jpg" class="card-img-top" alt="..." />
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+            <div className="card h-100">
+                <img src={props.imgSrc} className="card-img-top" style={{ width: "100%", height: "14rem", objectFit: "cover" }} alt="..." />
+                <div className="card-body d-flex flex-column h-100">
+                    <h5 className="card-title">{props.foodName}</h5>
+                    <p className="card-text flex-grow-1">{props.desc}</p>
                     <div className='container w-100'>
                         <select className='m-2 h-100 bg-success rounded'>
                             {Array.from(Array(6), (e, i) => {
                                 return (
-                                    <option key={i + 1} value={i + 1} >{i + 1}</option>
+                                    <option key={i + 1} value={i + 1}>{i + 1}</option>
                                 )
                             })}
                         </select>
                         <select className='m-2 h-100 bg-success rounded'>
-                            <option value="half">Half</option>
-                            <option value="full">Full</option>
+                           {price.map((data) => {
+                                return <option key={data} value={data}>{data}</option>
+                           })}
                         </select>
                         <div className='d-inline h-100'>
                             <strong>Total Price:</strong>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
-
     )
 }
